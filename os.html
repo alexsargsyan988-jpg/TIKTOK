@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Log in | TikTok</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #000;
+      color: #fff;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .container {
+      width: 100%;
+      max-width: 420px;
+      padding: 0 24px;
+      text-align: center;
+    }
+    .logo {
+      font-size: 80px;
+      font-weight: 900;
+      letter-spacing: -5px;
+      background: linear-gradient(90deg, #fe2c55, #25f4ee);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin: 40px 0 20px;
+    }
+    h1 {
+      font-size: 28px;
+      margin: 0 0 32px;
+    }
+    .form {
+      display: block;
+    }
+    .input-group {
+      position: relative;
+      margin-bottom: 20px;
+    }
+    input {
+      width: 100%;
+      padding: 16px 16px 16px 50px;
+      background: #111;
+      border: 1px solid #333;
+      border-radius: 8px;
+      color: white;
+      font-size: 17px;
+    }
+    input:focus {
+      outline: none;
+      border-color: #fe2c55;
+    }
+    .input-icon {
+      position: absolute;
+      left: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #777;
+      font-size: 20px;
+    }
+    .btn-login {
+      width: 100%;
+      padding: 16px;
+      background: #fe2c55;
+      color: white;
+      border: none;
+      border-radius: 999px;
+      font-size: 17px;
+      font-weight: 700;
+      cursor: pointer;
+      margin: 16px 0 24px;
+    }
+    .btn-login:hover {
+      background: #d91f4a;
+    }
+    .meme-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.96);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .meme-overlay img {
+      max-width: 95%;
+      max-height: 72vh;
+      border-radius: 22px;
+      box-shadow: 0 0 70px rgba(0,0,0,1);
+      object-fit: contain;
+    }
+    .meme-overlay h2 {
+      color: #fe2c55;
+      font-size: 40px;
+      text-shadow: 0 0 16px #fe2c55;
+    }
+    .close-btn {
+      padding: 16px 48px;
+      background: #666;
+      color: white;
+      border: none;
+      border-radius: 999px;
+      font-size: 20px;
+      cursor: pointer;
+    }
+    .close-btn:hover {
+      background: #888;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+
+  <div class="logo">tiktok</div>
+  <h1>Log in to TikTok</h1>
+
+  <form class="form" id="fakeform" onsubmit="showMeme(event)">
+
+    <div class="input-group">
+      <i class="fa-solid fa-user input-icon"></i>
+      <input type="text" placeholder="Username or email or phone" autocomplete="off"/>
+    </div>
+
+    <div class="input-group">
+      <i class="fa-solid fa-lock input-icon"></i>
+      <input type="password" placeholder="Password" autocomplete="off"/>
+    </div>
+
+    <button type="submit" class="btn-login">Log in</button>
+
+  </form>
+
+</div>
+
+<div class="meme-overlay" id="meme">
+  <h2>F*ck off! 🖕🦍</h2>
+  <img src="https://static.boredpanda.com/blog/wp-content/uploads/2015/07/gorilla-middle-finger-bob-pitchford-bristol-zoo-fb1.jpg" 
+       alt="Gorilla giving the middle finger">
+  <button class="close-btn" onclick="document.getElementById('meme').style.display='none'">Close</button>
+</div>
+
+<script>
+function showMeme(e) {
+  e.preventDefault();
+  document.getElementById('meme').style.display = 'flex';
+}
+</script>
+
+</body>
+</html>
